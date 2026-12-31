@@ -1,86 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#E0E0E0"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="الحالة: متوقف"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="16dp"
-            android:text="مشاركة إنترنت البطاقة"
-            android:textSize="22sp"
+            android:layout_marginTop="16dp"
+            android:text="إعدادات شبكة Wi-Fi Direct (أندرويد 10+):"
+            android:textColor="#000000"
             android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etNetworkName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="اسم الشبكة (اتركه فارغاً للاسم التلقائي)"
+            android:layout_marginTop="6dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="اسم الشبكة (مثال: DIRECT-MyShare)"
             android:inputType="text"
-            android:text="MyCardNet" />
+            android:text="DIRECT-MyShare" />
 
         <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
+            android:background="@android:drawable/edit_text"
             android:hint="كلمة المرور (8 أحرف على الأقل)"
             android:inputType="textVisiblePassword"
             android:text="12345678" />
 
-        <EditText
-            android:id="@+id/etDataLimit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="الحد الأقصى بالميجابايت (0 = بلا حد)"
-            android:inputType="number"
-            android:text="0" />
-
-        <Button
-            android:id="@+id/btnToggle"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:text="بدء البث ومشاركة الإنترنت"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnBattery"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="تفعيل استثناء البطارية (لمنع التوقف في الخلفية)" />
-
-        <TextView
-            android:id="@+id/tvStats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="#E3F2FD"
-            android:padding="12dp"
-            android:text="الاستهلاك: 0.00 MB | الأجهزة المتصلة: 0"
-            android:textColor="#0D47A1"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvStatus"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="#F5F5F5"
-            android:lineSpacingExtra="6dp"
-            android:padding="16dp"
-            android:text="الحالة: متوقف"
-            android:textSize="15sp" />
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvNetworkInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="اسم الشبكة الفعلي: في انتظار التشغيل..."
+                android:textColor="#1976D2"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvProxyInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="إعدادات البروكسي: IP: 192.168.49.1 | Port: 8080"
+                android:textColor="#388E3C"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvConnectedDevices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الأجهزة المتصلة حالياً: 0"
+                android:textColor="#000000"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDataUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="البيانات المستهلكة: 0.00 MB"
+                android:textColor="#D32F2F"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etDataLimit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@android:drawable/edit_text"
+                android:hint="الحد الأقصى للبيانات بالميجابايت (0 = بلا حد)"
+                android:inputType="number"
+                android:text="0" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnToggleShare"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#1976D2"
+            android:text="تشغيل المشاركة"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnBatteryOptimization"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#FF9800"
+            android:text="استثناء التطبيق من توفير البطارية"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
 
     </LinearLayout>
 </ScrollView>
